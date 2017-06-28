@@ -23,7 +23,7 @@ An import takes the form:
 
 `import "file.sbl";`
 
-This will search for any file named `file.sbl` in the [include path](Include_path). If a file is not found, a compile-time error is raised.
+This will search for any file named `file.sbl` in the [include path](Include-path). If a file is not found, a compile-time error is raised.
 
 ## Statements
 "Statements" are the term used for any sort of code that may be executed. Statements include:
