@@ -7,7 +7,7 @@ are:
 * [Characters](#characters)
 * [Strings](#strings)
 * [Nil](#nil)
-* [Stacks](#stacks)
+* [Local stacks](#local-stacks)
 
 # Integers
 Integers are whole numbers, both negative and positive. Since SBL is written in
@@ -81,6 +81,10 @@ Characters may also be escape values. Here are the available escapes:
 | `'\"`     | double quote      |
 | `'\\`     | backslash         |
 
+For example,
+
+`'\n 'd 'l 'r 'o 'w '\s 'o 'l 'l 'e 'h`
+
 ## Gotchas
 Characters use a single quote followed by the desired character. Since there is
 no 'close' character, representing spaces is somewhat difficult in order to
@@ -99,7 +103,91 @@ Escape characters specified in the table above are available for strings.
 Although strings recognize spaces as one would expect, the `\s` is also allowed.
 
 # Nil
-TODO
+`Nil` values are similar to `null` values in other programming languages. They
+should generally be used as an "end" value on the stack. The `nil` value is
+represented by the `@` character.
 
-# Stacks
-TODO
+`Nil` values are one of the two values that count as `false` in a decision-
+making structure (e.g. branches, loops).
+
+## Example of `nil` as an end marker
+
+```
+main {
+    @;  # push the nil value
+    # push the characters for "hello world" to the stack
+    '\n 'd 'l 'r 'o 'w '\s 'o 'l 'l 'e 'h;
+    # print all characters until we hit the nil marker
+    loop { print; }
+    # print a blank line
+    "" println;
+}
+```
+
+# Local stacks
+Local stacks are a complex builtin type that are encapsulated stacks
+themselves. Local stacks may be pushed to and popped from using the `push` and
+`pop` builtin functions. You can read more about the `push` and `pop` functions
+on the [[builtin functions|Builtin-functions]] page.
+
+## Syntax
+Local stacks may be created using the open and close square bracket characters.
+Any initial items for the stack to contain may be included, bottom-to-top,
+between the square brackets.
+
+### Examples
+
+Here is a standard example of stacks.
+```
+main {
+    [ '9 '5 '1 '4 '1 '. '3 ];  # create a stack with some characters
+    T;  # initial truth value to start the loop
+    loop {
+        .@;  # discard boolean
+        pop print;  # print the top item off the local stack, and print it
+        len 0 >;  # compare the length
+    }
+    .2 "" println;  # discard the boolean and empty stack and print a newline
+}
+```
+
+Stacks may also load variables, assuming they have been declared.
+
+```
+main {
+    # make some variables
+    12 .foo 34 .bar;
+    [ foo bar ]
+    T; loop {
+        .@;
+        pop println;
+        len 0 >;
+    }
+    .2;
+}
+```
+
+Stacks may nest stacks. Types among stacks do not necessarily need to be the
+same.
+
+```
+main {
+    [
+        [1 2]
+        [1 3]
+        [4 2]
+    ];
+    "these are the coordinates:" println;
+    T; loop {
+        .@;
+        pop  # get the coordinate
+            pop print
+            ", " print
+            pop print
+        "" println;
+        .@:
+        len 0 >;
+    }
+    .2;
+}
+```
