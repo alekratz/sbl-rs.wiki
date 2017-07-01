@@ -2,12 +2,12 @@
 In SBL, there are a handful of primitive data types available for use. These
 are:
 
-* [[#Integers]]
-* [[#Booleans]]
-* [[#Characters]]
-* [[#Strings]]
-* [[#Nil]]
-* [[#Stacks]]
+* [Integers](#Integers)
+* [Booleans](#Booleans)
+* [Characters](#Characters)
+* [Strings](#Strings)
+* [Nil](#Nil)
+* [Stacks](#Stacks)
 
 # Integers
 Integers are whole numbers, both negative and positive. Since SBL is written in
