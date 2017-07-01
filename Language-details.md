@@ -139,7 +139,7 @@ A loop takes the following form:
 ```
 # prints the numbers 1 thru 5
 print_one_thru_five {
-    0 5 4 3 2 1;
+    @ 5 4 3 2 1;
     loop {
         println;
     }
