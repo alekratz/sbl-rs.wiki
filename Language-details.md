@@ -76,7 +76,7 @@ If you try to load a variable before it has been assigned (i.e. had a value
 popped in to it), a runtime VM error is raised.
 
 For more information on the types of values you may interact with, visit the
-[value types](Value-types) page.
+[[value types|Value-types]] page.
 
 ### Calling functions
 Functions are called in the same way that items are pushed onto the stack, and
