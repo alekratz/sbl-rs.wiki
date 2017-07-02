@@ -1,4 +1,3 @@
-# Value types
 In SBL, there are a handful of primitive data types available for use. These
 are:
 

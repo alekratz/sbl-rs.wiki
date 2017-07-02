@@ -1,4 +1,3 @@
-# Getting started
 Getting started with SBL is relatively simple.
 
 1. Clone the repository. It's not on PIP yet - but it will soon enough.
