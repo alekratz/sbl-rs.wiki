@@ -16,8 +16,8 @@ Getting started with SBL is relatively simple.
 4. Run the test program.
     * `sbl test.sbl`
 
-For more examples, check the `test.sbl` file in the root directory, and check
-out both the [[language details|Language-details]] and
+For more examples, check the `test.sbl` file in the root directory. Also, visit
+both the [[language details|Language-details]] and
 [[builtin functions|Builtin-functions]] wiki pages.
 
 ## Gotchas
